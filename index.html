@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora de Perda de Carga</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:#1e293b;
+    padding:30px;
+    border-radius:10px;
+    width:350px;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+}
+
+input{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+    border:none;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:10px;
+    background:#22c55e;
+    border:none;
+    color:white;
+    font-weight:bold;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#16a34a;
+}
+
+.resultado{
+    margin-top:20px;
+    text-align:center;
+    font-size:18px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Calculadora de Perda de Carga</h2>
+
+<label>Comprimento do tubo (m)</label>
+<input type="number" id="comprimento">
+
+<label>Diâmetro do tubo (m)</label>
+<input type="number" id="diametro">
+
+<label>Velocidade do fluido (m/s)</label>
+<input type="number" id="velocidade">
+
+<label>Fator de atrito (f)</label>
+<input type="number" id="fator">
+
+<button onclick="calcular()">Calcular</button>
+
+<div class="resultado" id="resultado"></div>
+
+</div>
+
+<script>
+
+function calcular(){
+
+let L = parseFloat(document.getElementById("comprimento").value);
+let D = parseFloat(document.getElementById("diametro").value);
+let V = parseFloat(document.getElementById("velocidade").value);
+let f = parseFloat(document.getElementById("fator").value);
+
+let g = 9.81;
+
+let perda = f * (L/D) * (Math.pow(V,2) / (2*g));
+
+let interpretacao = "";
+
+if(perda <= 2){
+    interpretacao = "Perda de carga BAIXA ✅. O sistema hidráulico está eficiente.";
+}
+else if(perda <= 5){
+    interpretacao = "Perda de carga MODERADA ⚠️. Pode haver alguma redução de pressão.";
+}
+else{
+    interpretacao = "Perda de carga ALTA ❌. Pode ser necessário aumentar o diâmetro do tubo ou revisar o sistema.";
+}
+
+document.getElementById("resultado").innerHTML =
+"Perda de carga: " + perda.toFixed(2) + " m <br><br>" + interpretacao;
+
+}
+
+</script>
+
+</body>
+</html>
